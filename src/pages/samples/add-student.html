@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Add Student - MGMU IQAC Connect</title>
+    <link rel="stylesheet" href="../../assets/vendors/feather/feather.css">
+    <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../../assets/vendors/typicons/typicons.css">
+    <link rel="stylesheet" href="../../assets/vendors/simple-line-icons/css/simple-line-icons.css">
+    <link rel="stylesheet" href="../../assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="shortcut icon" href="../../assets/images/favicon.png" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex align-items-top flex-row"></nav>
+      <div class="container-fluid page-body-wrapper">
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add Student</h4>
+                    <p class="card-description">Use the form below to add a student.</p>
+                    <div id="alert-container"></div>
+                    <form id="addStudentForm" class="forms-sample">
+                      <div class="mb-3">
+                        <label for="studentName" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="studentName" placeholder="Enter full name" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="studentRoll" class="form-label">Roll Number</label>
+                        <input type="text" class="form-control" id="studentRoll" placeholder="Enter roll number" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="studentCollegeSelect" class="form-label">College</label>
+                        <select class="form-select" id="studentCollegeSelect"></select>
+                        <input type="text" id="studentCollegeInput" class="form-control mt-2 d-none" placeholder="Enter college name">
+                      </div>
+                      <button type="submit" class="btn btn-primary">Save</button>
+                      <a href="../samples/manage-student.html" class="btn btn-light">Manage Students</a>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <script>
+                (function(){
+                  const form = document.getElementById('addStudentForm');
+                  const alertContainer = document.getElementById('alert-container');
+                  const select = document.getElementById('studentCollegeSelect');
+                  const input = document.getElementById('studentCollegeInput');
+                  function showAlert(message, type='success'){
+                    alertContainer.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">${message}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
+                    setTimeout(()=>{ alertContainer.innerHTML = ''; }, 4000);
+                  }
+                  function populateColleges(){
+                    const colleges = JSON.parse(localStorage.getItem('colleges') || '[]');
+                    select.innerHTML = '';
+                    if(!colleges.length){
+                      select.classList.add('d-none');
+                      input.classList.remove('d-none');
+                      return;
+                    }
+                    select.classList.remove('d-none');
+                    input.classList.add('d-none');
+                    const defaultOpt = document.createElement('option');
+                    defaultOpt.value = '';
+                    defaultOpt.text = '-- Select College --';
+                    select.appendChild(defaultOpt);
+                    colleges.forEach(c => {
+                      const opt = document.createElement('option');
+                      opt.value = c.name;
+                      opt.text = `${c.name} (${c.code})`;
+                      select.appendChild(opt);
+                    });
+                  }
+                  populateColleges();
+                  form.addEventListener('submit', function(e){
+                    e.preventDefault();
+                    const name = document.getElementById('studentName').value.trim();
+                    const roll = document.getElementById('studentRoll').value.trim();
+                    const college = select.classList.contains('d-none') ? input.value.trim() : select.value;
+                    if(!name || !roll) return showAlert('Name and roll are required','danger');
+                    const students = JSON.parse(localStorage.getItem('students') || '[]');
+                    students.push({ id: Date.now(), name, roll, college });
+                    localStorage.setItem('students', JSON.stringify(students));
+                    showAlert('Student added successfully');
+                    form.reset();
+                    populateColleges();
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+          <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Premium <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap admin template</a> from BootstrapDash.</span>
+              <span class="float-none float-sm-end d-block mt-1 mt-sm-0 text-center">Copyright © 2023. All rights reserved.</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="../../assets/js/off-canvas.js"></script>
+    <script src="../../assets/js/template.js"></script>
+    <script src="../../assets/js/settings.js"></script>
+    <script src="../../assets/js/hoverable-collapse.js"></script>
+    <script src="../../assets/js/todolist.js"></script>
+  </body>
+</html>

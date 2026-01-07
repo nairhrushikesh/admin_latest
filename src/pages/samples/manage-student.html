@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Manage Student - MGMU IQAC Connect</title>
+    <link rel="stylesheet" href="../../assets/vendors/feather/feather.css">
+    <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../../assets/vendors/typicons/typicons.css">
+    <link rel="stylesheet" href="../../assets/vendors/simple-line-icons/css/simple-line-icons.css">
+    <link rel="stylesheet" href="../../assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="shortcut icon" href="../../assets/images/favicon.png" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex align-items-top flex-row"></nav>
+      <div class="container-fluid page-body-wrapper">
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Manage Student</h4>
+                    <p class="card-description">List of students with remove option.</p>
+                    <div id="alert-container"></div>
+                    <div class="mb-3">
+                      <a href="add-student.html" class="btn btn-primary">Add Student</a>
+                    </div>
+                    <div class="table-responsive">
+                      <table class="table" id="studentsTable">
+                        <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Roll</th>
+                            <th>College</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <script>
+                (function(){
+                  const alertContainer = document.getElementById('alert-container');
+                  function showAlert(message, type='success'){
+                    alertContainer.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">${message}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
+                    setTimeout(()=>{ alertContainer.innerHTML = ''; }, 3000);
+                  }
+                  function render(){
+                    const tbody = document.querySelector('#studentsTable tbody');
+                    const students = JSON.parse(localStorage.getItem('students') || '[]');
+                    tbody.innerHTML = '';
+                    if(!students.length){
+                      tbody.innerHTML = '<tr><td colspan="5" class="text-center">No students added yet.</td></tr>';
+                      return;
+                    }
+                    students.forEach((s, i) => {
+                      const tr = document.createElement('tr');
+                      tr.innerHTML = `
+                        <td>${i+1}</td>
+                        <td>${s.name}</td>
+                        <td>${s.roll}</td>
+                        <td>${s.college || ''}</td>
+                        <td><button class="btn btn-sm btn-danger remove-btn" data-id="${s.id}">Remove</button></td>
+                      `;
+                      tbody.appendChild(tr);
+                    });
+                    document.querySelectorAll('.remove-btn').forEach(btn => {
+                      btn.addEventListener('click', function(){
+                        const id = Number(this.getAttribute('data-id'));
+                        let students = JSON.parse(localStorage.getItem('students') || '[]');
+                        students = students.filter(x => x.id !== id);
+                        localStorage.setItem('students', JSON.stringify(students));
+                        showAlert('Student removed','success');
+                        render();
+                      });
+                    });
+                  }
+                  render();
+                })();
+              </script>
+            </div>
+          </div>
+          <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Premium <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap admin template</a> from BootstrapDash.</span>
+              <span class="float-none float-sm-end d-block mt-1 mt-sm-0 text-center">Copyright © 2023. All rights reserved.</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="../../assets/js/off-canvas.js"></script>
+    <script src="../../assets/js/template.js"></script>
+    <script src="../../assets/js/settings.js"></script>
+    <script src="../../assets/js/hoverable-collapse.js"></script>
+    <script src="../../assets/js/todolist.js"></script>
+  </body>
+</html>
